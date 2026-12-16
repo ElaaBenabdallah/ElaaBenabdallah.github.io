@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elaa Benabdallah, a story in motion</title>
+<meta name="claude:search" content="A personal story told as a scrolling portfolio in thirteen scenes. Soft grainy gradients in sage, blush and orange, a blurred meadow opening, elegant serif headlines, rounded photos with bracketed captions and a colorful mosaic behind project cards. It ends with a note for a global retail management program and a button that opens the full written story.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;1,400&family=Italiana&family=DM+Sans:wght@400;500;700&family=Noto+Serif+JP:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* idea: a soft, grainy meadow in motion; each scene is a wash of sage, blush and apricot with serif type on top */
+  --ink:#1c2a1c; --accent:#c4472f; --paper:#f3efe4; --peach:#f6c79a;
+  --serif:"Bodoni Moda","Didot",Georgia,serif;
+  --caps:"Italiana","Bodoni Moda",Georgia,serif;
+  --sans:"DM Sans","Helvetica Neue",Arial,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}
+html{scroll-snap-type:y proximity;background:var(--paper)}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:18px;line-height:1.65;-webkit-font-smoothing:antialiased}
+body::after{content:"";position:fixed;inset:0;z-index:70;pointer-events:none;opacity:.17;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.ondark :focus-visible{outline-color:#fff}
+
+.scene{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:96px 0;scroll-snap-align:start;overflow:hidden;color:var(--ink);
+  background:radial-gradient(55% 60% at 10% 16%,var(--c1),transparent 72%),radial-gradient(50% 55% at 90% 86%,var(--c2),transparent 72%),linear-gradient(180deg,var(--c3),var(--c4))}
+.inner{position:relative;width:100%;max-width:1180px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:56px;align-items:center}
+.inner.rev .figs{order:-1}
+.inner.col{grid-template-columns:minmax(0,1fr);gap:34px}
+.txt p{margin:0 0 .95em;max-width:52ch}
+.txt.wide p{max-width:64ch}
+.txt .small{font-size:15.5px;opacity:.85}
+.eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--accent);margin:0 0 18px}
+h1,h2{margin:0;font-weight:400;text-wrap:balance}
+h2{margin-bottom:26px}
+h2 i{display:block;font-family:var(--serif);font-style:italic;font-size:clamp(34px,4.6vw,58px);line-height:1.05}
+h2 b{display:block;font-family:var(--caps);font-weight:400;text-transform:uppercase;font-size:clamp(40px,6.2vw,84px);line-height:.95;letter-spacing:.005em}
+
+/* cover */
+.scene.first{padding:0;align-items:stretch;color:#fff;background:#16301f url(img/meadow1.jpg) center/cover}
+.scene.first::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,22,10,.5),rgba(8,22,10,.08) 42%,rgba(8,22,10,.6))}
+.cover{display:flex;flex-direction:column;min-height:100vh;min-height:100svh;padding-top:44px;padding-bottom:34px}
+.cover .eyebrow{color:#fff;opacity:.9}
+.cover h1{margin:auto 0 0}
+.cover h1 .sc{display:block;font-family:var(--serif);font-style:italic;font-size:clamp(84px,17vw,232px);line-height:.82;margin-left:-.02em;text-shadow:0 2px 40px rgba(0,0,0,.25)}
+.cover h1 .ln{display:block;font-family:var(--caps);font-size:clamp(44px,10.6vw,150px);line-height:.95;letter-spacing:.01em;text-shadow:0 2px 40px rgba(0,0,0,.25)}
+.tag{margin:20px 0 44px}
+.tag span{display:block;font-family:var(--serif);font-style:italic;font-size:clamp(20px,2.6vw,30px);line-height:1.25}
+.tag span:last-child{color:var(--peach)}
+.metarow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;border-top:1px solid rgba(255,255,255,.5);padding-top:16px;font-size:14.5px;line-height:1.45}
+.metarow p{margin:0}
+.metarow em{display:block;font-style:normal;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;opacity:.75;margin-bottom:4px}
+.metarow a{text-decoration:none;border-bottom:1px solid rgba(255,255,255,.6)}
+
+/* photos */
+.figs{display:flex;flex-wrap:wrap;gap:24px;justify-content:center;align-items:flex-start;align-content:center}
+.figs.center{flex-direction:column;align-items:center;gap:34px}
+.fig{margin:0;width:var(--w,300px);transform:translateY(var(--dy,0))}
+.fig .ph{position:relative;overflow:hidden;border-radius:22px;background:#d9d4c4;box-shadow:0 20px 44px rgba(50,60,30,.25)}
+.fig.ls .ph{aspect-ratio:4/3}.fig.pt .ph{aspect-ratio:3/4}
+.fig img{width:100%;height:100%;object-fit:cover}
+.fig .ph::after{content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:soft-light;opacity:.5;background:linear-gradient(160deg,rgba(255,180,140,.4),transparent 45%,rgba(120,160,110,.35))}
+.fig figcaption{margin-top:10px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:500;line-height:1.4}
+.fig figcaption span{color:var(--accent);margin-right:4px}
+
+/* words */
+.langs{flex:1 1 170px;list-style:none;margin:0;padding:0}
+.langs li{font-family:var(--caps);text-transform:uppercase;font-size:clamp(30px,4vw,46px);line-height:1.15;padding:6px 0;border-bottom:1px solid rgba(28,42,28,.25)}
+.langs li.soft{font-size:clamp(22px,2.8vw,30px);opacity:.85}
+.langs small{font-family:var(--serif);font-style:italic;text-transform:none;font-size:.55em;color:var(--accent);margin-left:6px}
+
+/* school */
+.route{display:flex;align-items:center;gap:14px;font-size:15px;text-align:center;line-height:1.3}
+.route span{background:rgba(255,255,255,.55);border:1px solid rgba(28,42,28,.25);border-radius:16px;padding:10px 16px}
+.route i{width:64px;border-top:2px dotted var(--ink);opacity:.5}
+.seal{width:208px;height:208px;border-radius:50%;border:1.5px solid var(--ink);outline:1px solid rgba(28,42,28,.4);outline-offset:7px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:rgba(255,255,255,.4)}
+.seal b{font-family:var(--serif);font-style:italic;font-weight:400;font-size:74px;line-height:1;color:var(--accent)}
+.seal small{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:700}
+
+/* chips, numbers, quote */
+.chips{list-style:none;margin:6px 0 18px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.chips li{font-size:14.5px;padding:6px 15px;border-radius:999px;border:1px solid rgba(28,42,28,.35);background:rgba(255,255,255,.5)}
+.big{display:flex;align-items:center;gap:18px;margin:2px 0 20px}
+.big b{font-family:var(--caps);font-weight:400;font-size:112px;line-height:.85;color:var(--accent)}
+.big b small{font-size:.4em;margin-left:3px}
+.big span{font-size:15.5px;max-width:22ch;line-height:1.4}
+blockquote{margin:20px 0 0;padding-left:18px;border-left:2px solid var(--accent);font-family:var(--serif);font-style:italic;font-size:25px;line-height:1.3;max-width:34ch}
+
+/* data */
+.facts{display:flex;flex-wrap:wrap;gap:16px 36px;margin-top:8px}
+.facts span{display:block;max-width:250px;font-size:15px;line-height:1.4}
+.facts b{display:block;font-family:var(--serif);font-style:italic;font-weight:400;font-size:54px;line-height:1;color:var(--accent)}
+.mosaic{border-radius:28px;padding:clamp(16px,3vw,32px);background:#e9a07a url(img/mosaic.jpg) center/cover}
+.cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px}
+.cards li{background:rgba(255,252,246,.92);border-radius:18px;padding:22px 22px 20px}
+.cards h3{font-size:19px;line-height:1.2;margin:0 0 4px;font-weight:700}
+.cards em{display:block;font-style:normal;font-size:12.5px;letter-spacing:.04em;font-weight:700;color:var(--accent);margin-bottom:10px}
+.cards p{margin:0;font-size:15.5px;line-height:1.5}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:6px 36px}
+.two p{max-width:none!important}
+
+/* finale */
+.scene.last{background:#2a4a2a url(img/meadow2.jpg) center/cover;color:#fff;text-align:center}
+.scene.last::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,30,14,.55),rgba(14,30,14,.35) 50%,rgba(14,30,14,.65))}
+.fin .eyebrow{color:#fff}
+.fin .txt{margin:0 auto}
+.fin .txt p{margin-left:auto;margin-right:auto}
+.mega{position:relative;display:inline-block;margin:6px 0 18px;padding:.36em .3em;font-family:"Noto Serif JP","Bodoni Moda",serif;font-weight:500;font-size:clamp(88px,20vw,230px);line-height:1;letter-spacing:.04em;z-index:0}
+.mega::before{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:1.7em;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 38% 36%,#ff9a66,#ee5a38 58%,#c8372a);box-shadow:0 0 70px 24px rgba(255,110,70,.4)}
+.big2{font-family:var(--serif);font-size:clamp(22px,2.8vw,30px);line-height:1.35}
+.close{font-family:var(--serif);font-style:italic;font-size:clamp(24px,3.2vw,34px);line-height:1.25;color:var(--peach);max-width:26ch!important}
+.actions{margin-top:28px!important}
+button{font:700 15px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--ink);background:#fff;border:0;border-radius:999px;padding:15px 30px;cursor:pointer}
+button:hover{background:var(--peach)}
+.foot{font-size:14.5px;opacity:.85;margin-top:36px!important}
+
+/* nav */
+#bar{position:fixed;left:0;top:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#f2a7c3,var(--accent));z-index:80}
+#dots{position:fixed;right:18px;top:50%;transform:translateY(-50%);z-index:75;display:flex;flex-direction:column;gap:11px}
+#dots a{display:block;width:9px;height:9px;border-radius:50%;background:rgba(28,42,28,.45);box-shadow:0 0 0 2px rgba(255,255,255,.75)}
+#dots a.on{background:var(--accent);transform:scale(1.45)}
+
+/* full story */
+#full{position:fixed;inset:0;z-index:100;background:var(--paper);overflow:auto;padding:72px 20px 60px}
+#full[hidden]{display:none}
+#full .sheet{max-width:700px;margin:0 auto}
+#full h2{margin-bottom:6px;font-family:var(--serif);font-style:italic;font-size:clamp(34px,5vw,52px)}
+#full h3{font-family:var(--caps);font-weight:400;text-transform:uppercase;font-size:34px;line-height:1.1;margin:46px 0 14px}
+#full h3 span{font-family:var(--sans);font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--accent);margin-right:10px;vertical-align:middle}
+#full p{margin:0 0 1em}
+#full p.lead{font-size:1.08em}
+#close{position:fixed;right:18px;top:16px;background:var(--ink);color:#fff;padding:11px 22px}
+#close:hover{background:var(--accent)}
+
+@media (max-width:860px){
+  .inner{grid-template-columns:minmax(0,1fr);gap:36px}
+  .inner.rev .figs{order:0}
+  .two{grid-template-columns:1fr}
+  .fig{width:min(var(--w,300px),44vw)}
+  .fig:only-child{width:min(var(--w,300px),72vw)}
+  .scene{padding:72px 0}
+  #dots{display:none}
+  .metarow{grid-template-columns:1fr 1fr;gap:14px}
+  .big b{font-size:84px}
+  .route{flex-direction:column}.route i{width:0;height:30px;border-top:0;border-left:2px dotted var(--ink)}
+  .seal{width:184px;height:184px}.seal b{font-size:62px}
+  .langs{flex-basis:100%}
+  html{scroll-snap-type:none}
+}
+</style>
+</head>
+<body>
+<div id="bar" aria-hidden="true"></div>
+<nav id="dots" aria-label="Story scenes"></nav>
+
+<main>
+<section class="scene first ondark" id="top" style="--c1:#f2c9d6;--c2:#b9cfa8;--c3:#e4e8d6;--c4:#d6e0c8">
+<div class="inner cover">
+<p class="eyebrow">[ An application story ]</p>
+<h1><span class="sc">Elaa</span><span class="ln">BENABDALLAH</span></h1>
+<p class="tag"><span>Curious by nature.</span><span>Business-minded by experience.</span><span>Global by ambition.</span></p>
+<div class="metarow">
+<p><em>[ Applying to ]</em>UNIQLO Global Management Program 2027</p>
+<p><em>[ Studies ]</em>Business Analytics, Tunis Business School, class of 2027</p>
+<p><em>[ From ]</em>Tunis, Tunisia</p>
+<p><em>[ Story ]</em><a href="#words">Scroll &darr;</a></p>
+</div></div></section>
+<section class="scene " id="words" style="--c1:#f3c8d6;--c2:#b5cda4;--c3:#e6ead8;--c4:#d4e0c6">
+<div class="inner"><div class="txt">
+<p class="eyebrow">[ Childhood &middot; Tunisia ]</p>
+<h2><i>It started</i><b>with words</b></h2>
+<p>I grew up in Tunisia, curious about the world beyond what I knew. Languages, English first, felt like doors into other perspectives, other cultures, other ways of talking.</p>
+<p class="small">I speak Arabic, French and English, have explored Spanish, and I am learning German.</p>
+</div>
+<div class="figs">
+<ul class="langs"><li>Arabic</li><li>French</li><li>English</li><li class="soft">Spanish <small>explored</small></li><li class="soft">German <small>learning</small></li></ul>
+<figure class="fig ls" style="--dy:0px;--w:340px"><div class="ph"><img src="img/p27.jpg" width="965" height="620" alt="Photo of me as a young girl at school, writing at a desk in a decorative frame" loading="lazy" style="object-position:50% 50%"></div><figcaption><span>[01]</span> Primary school</figcaption></figure>
+</div></div></section>
+<section class="scene " id="school" style="--c1:#f7cba0;--c2:#cfdcc0;--c3:#f6dde4;--c4:#efc6d3">
+<div class="inner rev"><div class="txt">
+<p class="eyebrow">[ School years &middot; Tunis ]</p>
+<h2><i>Selective schools,</i><b>steady habits</b></h2>
+<p>A national exam took me to Coll&egrave;ge Pilote Ali Trad Tunis, then to Lyc&eacute;e Pilote Hammam Lif. Surrounded by ambitious students from across the country, I learned discipline, consistency, and how much you learn from the people around you.</p>
+</div>
+<div class="figs center">
+<div class="route"><span>Coll&egrave;ge Pilote<br>Ali Trad Tunis</span><i></i><span>Lyc&eacute;e Pilote<br>Hammam Lif</span></div>
+<div class="seal"><small>Baccalaur&eacute;at &middot; Mathematics</small><b>16.36</b><small>Mention Tr&egrave;s Bien</small></div>
+</div></div></section>
+<section class="scene " id="interact" style="--c1:#f3e2a8;--c2:#f1c3d1;--c3:#bccdab;--c4:#a2ba90">
+<div class="inner"><div class="txt">
+<p class="eyebrow">[ High school &middot; Interact Club Saint Germain ]</p>
+<h2><i>More than</i><b>the classroom</b></h2>
+<p>I wanted to do things, not only study. For about a year and a half I volunteered with Interact Club Saint Germain in Ezzahra.</p>
+<ul class="chips"><li>School supplies for children</li><li>&ldquo;Hiver et Chaud&rdquo; winter drive</li><li>Beach and garden clean-ups</li><li>Posters and communication</li></ul>
+<p class="small">I discovered I love organizing, creating and bringing people together.</p>
+</div>
+<div class="figs">
+<figure class="fig ls" style="--dy:0px;--w:300px"><div class="ph"><img src="img/p22.jpg" width="1400" height="1050" alt="A large group of club members celebrating together in a garden" loading="lazy" style="object-position:50% 50%"></div><figcaption><span>[02]</span> Interact Club Saint Germain</figcaption></figure>
+<figure class="fig ls" style="--dy:34px;--w:270px"><div class="ph"><img src="img/p25.jpg" width="1121" height="1400" alt="Volunteers beside bags of collected waste under a flagpole and palm trees" loading="lazy" style="object-position:50% 70%"></div><figcaption><span>[03]</span> A clean-up day</figcaption></figure>
+</div></div></section>
+<section class="scene " id="tbs" style="--c1:#f3bccb;--c2:#cad8a4;--c3:#f7e4b9;--c4:#f0c892">
+<div class="inner rev"><div class="txt">
+<p class="eyebrow">[ Tunis Business School ]</p>
+<h2><i>Business,</i><b>in English</b></h2>
+<p>After the Baccalaur&eacute;at I chose TBS: an English-speaking campus, a different way of learning business, and people with different ambitions. For the first time I could connect disciplines and see how organizations actually work.</p>
+<p class="small">And a promise to myself: university would be more than classes and exams.</p>
+</div>
+<div class="figs">
+<figure class="fig pt" style="--dy:0px;--w:220px"><div class="ph"><img src="img/p14.jpg" width="1050" height="1400" alt="A school courtyard with colorful bunting and hay bales on the lawn" loading="lazy" style="object-position:50% 50%"></div><figcaption><span>[04]</span> The courtyard</figcaption></figure>
+<figure class="fig ls" style="--dy:40px;--w:290px"><div class="ph"><img src="img/p15.jpg" width="1400" height="1050" alt="A white campus building with pink columns under a blue sky" loading="lazy" style="object-position:50% 50%"></div><figcaption><span>[05]</span> The campus</figcaption></figure>
+</div></div></section>
+<section class="scene " id="enactus" style="--c1:#f5b680;--c2:#f4c4d2;--c3:#d0dba9;--c4:#b2c383">
+<div class="inner"><div class="txt">
+<p class="eyebrow">[ Enactus TBS &middot; 2023&ndash;2024 ]</p>
+<h2><i>Learning to</i><b>say yes</b></h2>
+<p>I joined Enactus TBS in the Human Resources department and learned to value the work behind the scenes: organizing people, coordinating activities, turning ideas into something real.</p>
+<p>That year, Enactus TBS became national and international champion and represented Tunisia at the Enactus World Cup.</p>
+</div>
+<div class="figs">
+<figure class="fig ls" style="--dy:0px;--w:330px"><div class="ph"><img src="img/p07.jpg" width="678" height="452" alt="Enactus teams celebrating in front of the World Cup Astana Kazakhstan backdrop, holding flags" loading="lazy" style="object-position:50% 50%"></div><figcaption><span>[06]</span> World Cup, Astana</figcaption></figure>
+<figure class="fig ls" style="--dy:30px;--w:290px"><div class="ph"><img src="img/p06.jpg" width="847" height="501" alt="Teams on a stage under a large TUNISIA sign, waving flags" loading="lazy" style="object-position:50% 50%"></div><figcaption><span>[07]</span> Enactus Tunisia</figcaption></figure>
+</div></div></section>
+<section class="scene " id="lead" style="--c1:#f6dc92;--c2:#bdd09a;--c3:#f5c8d0;--c4:#eea78e">
+<div class="inner rev"><div class="txt">
+<p class="eyebrow">[ Two hackathons ]</p>
+<h2><i>Leading,</i><b>not the loudest</b></h2>
+<div class="big"><b>36<small>h</small></b><span>my first hackathon: a business idea turned into a proposed solution, with a team, under pressure</span></div>
+<p>In the second, we built <strong>Ykone Pulse</strong>, a tool that scores how well a brand fits an influencer using social media comments, sentiment and engagement. I led the project team in both.</p>
+<blockquote>Leadership is helping a team stay focused, making sure everyone contributes, and keeping the project moving when things get hard.</blockquote>
+</div>
+<div class="figs">
+<figure class="fig ls" style="--dy:0px;--w:340px"><div class="ph"><img src="img/p08.jpg" width="1400" height="1050" alt="Four teammates with event lanyards taking a selfie together" loading="lazy" style="object-position:50% 40%"></div><figcaption><span>[08]</span> A hackathon with the team</figcaption></figure>
+</div></div></section>
+<section class="scene " id="paradice" style="--c1:#f4c0cf;--c2:#cfdcb4;--c3:#f8d8b8;--c4:#f2b8a2">
+<div class="inner"><div class="txt">
+<p class="eyebrow">[ Summer 2024 &middot; Paradice ]</p>
+<h2><i>Selling,</i><b>for real</b></h2>
+<p>My first job was Sales Representative for a Tunisian ice cream brand. For the first time I saw business from the commercial side, outside a classroom.</p>
+<p>Selling a product turned out to be about more than the product: how people see it, the experience around it, and the value it brings. Looking back, this is where my studies and retail first met.</p>
+</div>
+<div class="figs">
+<figure class="fig pt" style="--dy:0px;--w:220px"><div class="ph"><img src="img/p12.jpg" width="720" height="958" alt="Me standing behind an ice cream counter in a shopping mall" loading="lazy" style="object-position:50% 50%"></div><figcaption><span>[09]</span> Behind the counter</figcaption></figure>
+<figure class="fig ls" style="--dy:44px;--w:250px"><div class="ph"><img src="img/p13.jpg" width="414" height="310" alt="Close-up selfie in a cap and glasses in front of an ice cream menu" loading="lazy" style="object-position:50% 40%"></div><figcaption><span>[10]</span> Summer 2024</figcaption></figure>
+</div></div></section>
+<section class="scene " id="juniors" style="--c1:#f5c18a;--c2:#f4dd96;--c3:#dbe4cb;--c4:#f2d0d8">
+<div class="inner rev"><div class="txt">
+<p class="eyebrow">[ TBS Junior Enterprise &middot; 2024&ndash;2025 ]</p>
+<h2><i>Trying things,</i><b>building teams</b></h2>
+<p>As a Sales Team Member I worked on market research, business analysis and business development, and helped with national events through the Junior Enterprise confederation. I also designed and moderated a two-hour session for a team.</p>
+<p>Outside university, friends and I worked on reopening Rotaract Club Hammam Lif Bey, and a student organization we tried to found never got past the paperwork.</p>
+<p class="small">Not every initiative becomes a success story. Every attempt teaches you something.</p>
+</div>
+<div class="figs">
+<figure class="fig ls" style="--dy:0px;--w:300px"><div class="ph"><img src="img/p05.jpg" width="1400" height="932" alt="A large group on a stage at a Junior Enterprises national event" loading="lazy" style="object-position:50% 50%"></div><figcaption><span>[11]</span> A national gathering</figcaption></figure>
+<figure class="fig pt" style="--dy:20px;--w:200px"><div class="ph"><img src="img/p03.jpg" width="960" height="1280" alt="Six people in front of a Generation Proud billboard dated 1 and 2 February 2025" loading="lazy" style="object-position:50% 50%"></div><figcaption><span>[12]</span> Generation Proud, Feb 2025</figcaption></figure>
+<figure class="fig ls" style="--dy:0px;--w:240px"><div class="ph"><img src="img/p01.jpg" width="720" height="480" alt="Members in matching navy sweatshirts working in groups with laptops" loading="lazy" style="object-position:50% 50%"></div><figcaption><span>[13]</span> Working sessions</figcaption></figure>
+<figure class="fig ls" style="--dy:24px;--w:270px"><div class="ph"><img src="img/p34.jpg" width="1280" height="853" alt="A group around a table under Rotaract Club Hammam Lif signs" loading="lazy" style="object-position:50% 50%"></div><figcaption><span>[14]</span> Rotaract Hammam Lif Bey</figcaption></figure>
+</div></div></section>
+<section class="scene " id="data" style="--c1:#f3c9d4;--c2:#cddcb6;--c3:#f0eadc;--c4:#e8dccf">
+<div class="inner col"><div class="txt wide">
+<p class="eyebrow">[ 2025&ndash;2026 &middot; Business Analytics ]</p>
+<h2><i>Where data</i><b>met business</b></h2>
+<p>I started to see data as a way to understand what is happening inside a business, and why. Understanding people and understanding the decisions that affect them became the two things I most enjoy.</p>
+<div class="facts"><span><b>140,000+</b>insurance records cleaned and analyzed in my internship at Assurances Maghrebia</span><span><b>60+</b>international students taught French online with LingoCulture</span></div>
+</div>
+<div class="mosaic"><ul class="cards">
+<li><h3>Omnichannel Fashion Retail</h3><em>SQL &middot; Power BI &middot; DAX</em><p>From raw data to a dashboard on 905 orders: discounts lower margin, revenue sits in few products, and e-commerce outsells the mobile app.</p></li>
+<li><h3>Ykone Pulse</h3><em>Python &middot; Streamlit &middot; Groq/Llama 3.3</em><p>A brand-influencer fit score from multilingual TikTok comments. A hackathon with a real client.</p></li>
+<li><h3>U.S. Avocado Market Study</h3><em>R &middot; regression &middot; sensitivity analysis</em><p>43,840 data points across 40 U.S. metro cities (2015&ndash;2025) to find the most profitable markets. Seattle ranked first at a 71.7% margin, and the top five held up under &plusmn;50% transport-cost swings.</p></li>
+<li><h3>BeyondTech Sales Strategy</h3><em>BCG job simulation</em><p>450 respondents, 9 regions: installment financing made 79% of consumers more likely to buy; hidden fees were the top barrier (25% of non-users).</p></li>
+</ul></div></div></section>
+<section class="scene " id="borders" style="--c1:#f4c6d3;--c2:#f3dfa6;--c3:#d8e5de;--c4:#c6d9bf">
+<div class="inner rev"><div class="txt">
+<p class="eyebrow">[ Travel &middot; Morocco and beyond ]</p>
+<h2><i>Looking</i><b>beyond borders</b></h2>
+<p>My first trip abroad was to Morocco: hostels, new people, a different environment. I came back wanting to explore even more.</p>
+<p>For me, travelling is about learning to adapt, staying open to the unexpected, and seeing that there are many ways of looking at the same world.</p>
+</div>
+<div class="figs">
+<figure class="fig pt" style="--dy:0px;--w:250px"><div class="ph"><img src="img/p00.jpg" width="1050" height="1400" alt="City lights at night seen from an airplane window beside the wing" loading="lazy" style="object-position:50% 50%"></div><figcaption><span>[15]</span> Somewhere over the lights</figcaption></figure>
+</div></div></section>
+<section class="scene " id="retail" style="--c1:#f2bdcc;--c2:#d3dfb0;--c3:#f8e5c8;--c4:#f1cbb8">
+<div class="inner col"><div class="txt wide">
+<p class="eyebrow">[ Why retail &middot; why fashion &middot; why UNIQLO ]</p>
+<h2><i>One philosophy,</i><b>many countries</b></h2>
+<div class="two">
+<p>Retail brings strategy, operations, people and customer experience together in a very tangible way. Fashion adds culture, identity and everyday life. What fascinates me is everything that makes a brand meaningful to the people who choose it.</p>
+<p>UNIQLO's LifeWear idea, clothing designed around everyday needs with function, quality and simplicity, speaks to me. So does the challenge of keeping a consistent identity while understanding customers in different cultures.</p>
+</div>
+<ul class="chips"><li>Store management</li><li>Customer experience</li><li>Strategy and operations</li><li>Team leadership</li><li>Japanese approach to quality and continuous improvement</li></ul>
+<p class="small">That is what I hope to learn in Tokyo.</p>
+</div></div></section>
+<section class="scene ondark last" id="tokyo" style="--c1:#f2c9d6;--c2:#b9cfa8;--c3:#e4e8d6;--c4:#d6e0c8">
+<div class="inner col fin"><div class="txt wide">
+<p class="eyebrow">[ The next chapter ]</p>
+<h2 class="mega"><span lang="ja">東京</span></h2>
+<p class="big2">I am not applying because I think I already know everything about management. I am applying because I want to learn, experience, contribute and grow.</p>
+<p class="close">Some of the most meaningful opportunities begin when you decide to step outside what you already know.</p>
+<p class="actions"><button type="button" id="openFull">Read the full story</button></p>
+<p class="foot">Elaa Benabdallah &middot; Tunis, Tunisia &middot; <a href="https://github.com/ElaaBenabdallah">GitHub</a> &middot; Contact details are on my CV</p>
+</div></div></section>
+</main>
+
+<div id="full" hidden role="dialog" aria-modal="true" aria-labelledby="fullTitle">
+  <button type="button" id="close">Close</button>
+  <div class="sheet">
+    <h2 id="fullTitle">The full story</h2>
+    <p style="opacity:.7;font-size:15px">Elaa Benabdallah, in my own words.</p>
+    <h3><span>01</span> A curiosity about the world</h3><p class=lead>I grew up in Tunisia, where education was always an important part of my life.</p><p>One thing interested me from an early age: languages, especially English. I was always curious about the world beyond what I knew. Learning a language felt like gaining access to a different perspective, a different culture and a different way of communicating.</p><p>After passing the national sixth-grade entrance examination, I joined Collège Pilote Ali Trad Tunis, one of Tunisia's selective public schools. I spent three years there, surrounded by ambitious students from different regions of the country. It was one of my first experiences of an environment where everyone had a different background and story.</p><p>I later passed the ninth-grade examination and joined Lycée Pilote Hammam Lif, where I completed my secondary education. Those years taught me discipline, consistency and the importance of surrounding myself with people who challenge me to become better.</p><h3><span>02</span> Wanting more than the classroom</h3><p class=lead>During high school, I started feeling that studying alone wasn't enough.</p><p>I wanted to do things, meet people and contribute to something. That is what brought me to Interact Club Saint Germain in Ezzahra, where I volunteered for about a year and a half.</p><p>We collected school supplies for children before the school year, organized &ldquo;Hiver et Chaud&rdquo; to gather food and winter essentials for people in need, and cleaned beaches and public gardens in Ezzahra. I also created posters and communication materials for our activities.</p><p>These might seem like small things, but they were important to me. I discovered that I enjoyed organizing, creating, communicating and being part of something that brought people together. And I started to understand that I didn't want to limit myself to one role or one type of experience. I wanted to explore.</p><h3><span>03</span> The decision that opened a new chapter</h3><p class=lead>Then came the Baccalauréat.</p><p>As a Mathematics student, I knew how demanding the national examination would be. I worked hard because I wanted the chance to choose the university I had been aiming for. I graduated with Mention Très Bien and an average of 16.36.</p><p>My next destination was Tunis Business School. It offered an English-speaking academic environment, a different way of approaching business education, and the chance to meet people with different ambitions. For the first time I was studying business in a setting where I could connect different disciplines and think about how organizations actually work.</p><p>But as I had learned in high school, I didn't want university to be limited to attending classes and passing exams. I wanted to make the most of it.</p><h3><span>04</span> My first steps into entrepreneurship and leadership</h3><p class=lead>In my first year at TBS, I joined Enactus TBS, in the Human Resources department.</p><p>It was my introduction to social entrepreneurship. I saw how an idea becomes an initiative, how teams solve problems together, and how entrepreneurship can create value beyond financial results. I learned to appreciate the work behind the scenes: organizing people, coordinating activities and turning ideas into something tangible.</p><p>That academic year, Enactus TBS became national and international champion, representing Tunisia at the Enactus World Cup. Being around that team showed me what ambitious, collaborative people can achieve.</p><p>In the same year, I took part in my first hackathon: 36 hours with a team to turn a business idea into a proposed solution. Later, in another hackathon, we built Ykone Pulse, a tool that helps brands judge their compatibility with influencers using comments, sentiment and engagement from social media. I led the project team in both.</p><p>What I took from them: a good idea is only the beginning. You have to agree on priorities, listen to different views, divide responsibilities and decide even when you don't have every answer. Leadership, for me, is not about having all the answers or being the loudest. Sometimes it is helping a team stay focused, making sure everyone contributes, and keeping the project moving when things get hard.</p><h3><span>05</span> My first experience in the business world</h3><p class=lead>That summer, I worked as a Sales Representative for Paradice, a Tunisian ice cream brand.</p><p>It was the first time I experienced business from the commercial side instead of a classroom. I began to see how much a product depends on how it is presented, how customers perceive it, and how selling contributes to a brand's success. Selling a product, I realized, is about more than the product itself. It is also about the experience around it and the value it brings.</p><p>Looking back, this was one of the experiences that first connected my academic interests with the real world of business and retail.</p><h3><span>06</span> Trying new things, building new skills</h3><p class=lead>In 2024&ndash;2025, I wanted to explore another side of business.</p><p>I joined TBS Junior Enterprise as a Sales Team Member, which brought me into market research, business analysis, sales and business development. Through the national Junior Enterprise confederation I helped with national events, and I designed and moderated a two-hour session for a team. I learned about professional communication, understanding what a client needs, and delivering value.</p><p>Outside university, I wanted to create opportunities instead of waiting for them. With friends, I worked on reopening Rotaract Club Hammam Lif Bey, and we organized humanitarian activities, including a visit to an orphanage and a padel tournament to raise funds.</p><p>At TBS, three friends and I also tried to found a new student organization. Administrative obstacles stopped some of these efforts from developing the way we hoped. They taught me something useful: having an idea is one thing, and bringing people together and handling the practical side of making it happen is another.</p><p>Not every initiative becomes a success story, but every attempt teaches you something.</p><h3><span>07</span> Discovering the connection between data and business</h3><p class=lead>By 2025&ndash;2026, I wanted to deepen my understanding of business and be more intentional about the skills I was building.</p><p>I became interested in Business Analytics and the role data plays in understanding customers, judging performance and supporting decisions. I started to see data less as numbers and technical exercises, and more as a way to understand what is happening inside a business, and why.</p><p>I took a second part-time job, teaching French online with LingoCulture. Working with more than 60 international students meant meeting different countries, learning needs and communication styles. It made me more adaptable and more patient, and more comfortable with people who don't share my background.</p><p>I also joined another hackathon and did a data internship at Assurances Maghrebia, working with a large insurance dataset and testing how analytical models can support business performance and risk assessment. These experiences gave me a balance between two things I increasingly enjoy: understanding people, and understanding the business decisions that affect them.</p><h3><span>08</span> Looking beyond borders</h3><p class=lead>I have always wanted to discover new places, experience different cultures and meet people whose lives and views differ from mine.</p><p>My first international trip was to Morocco. I stayed in hostels, met new people and found a different environment, and I realized how much I enjoy stepping outside my comfort zone. I came back wanting to explore even more.</p><p>For me, travelling is about learning to adapt, staying open to the unexpected, and understanding that there are many ways of looking at the same world.</p><p>That is also why I care about languages. I speak Arabic, French and English, have explored Spanish, and am learning German. Every new language and every new environment is another way to connect with people.</p><h3><span>09</span> Why retail, why fashion, and why UNIQLO?</h3><p class=lead>My interest in retail grew out of experience, not from one single moment.</p><p>It started with selling for Paradice, where I saw business from the commercial side. Later, through business development, marketing projects and Business Analytics, I became more interested in consumer behavior and in how businesses understand and respond to what customers need.</p><p>Retail attracts me because it brings strategy, operations, people and customer experience together in a very tangible way. Fashion adds another layer, because it connects business with culture, identity and everyday life. What interests me is not only the product, but everything that makes a brand meaningful to the people who choose it.</p><p>UNIQLO attracts me because of its LifeWear philosophy: clothing designed around everyday needs, combining function, quality and simplicity. I admire the challenge of keeping a consistent identity while understanding customers across different cultures and markets.</p><p>Through the Global Management Program, I hope to understand how a global retail business runs, from store management and customer experience to strategy, operations and team leadership. Tokyo excites me in particular. I have always wanted to experience Japanese culture and understand its approach to work, organization, quality and continuous improvement.</p><h3><span>10</span> What makes me different?</h3><p class=lead>I haven't followed one perfectly defined path. I have always wanted to try different things.</p><p>I have moved between volunteering, entrepreneurship, sales, teaching, marketing, data analytics and international experiences. Sometimes that meant taking on something new without knowing where it would lead. Sometimes it meant starting an initiative that didn't work out. Sometimes it meant discovering an interest I hadn't considered.</p><p>I think what sets me apart is the mix of curiosity and initiative. I enjoy understanding how things work, and I also want to help make them happen. I like working with numbers, and I equally like working with people. I like having a plan, and I am comfortable adapting when it changes.</p><p>Growing up and studying in Tunisia shaped my view. I attended selective schools where I met students from different regions, and later studied in an English-speaking environment at TBS. I think these experiences made me open-minded, adaptable and genuinely interested in people and cultures beyond my own.</p><p>I would describe myself as curious, proactive and comfortable being a beginner at something new.</p>
+  </div>
+</div>
+
+<script>
+(function(){
+  var scenes=[].slice.call(document.querySelectorAll('.scene'));
+  var bar=document.getElementById('bar'), dots=document.getElementById('dots');
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  scenes.forEach(function(s,i){
+    var a=document.createElement('a'); a.href='#'+s.id; a.setAttribute('aria-label','Scene '+(i+1)); a.title='Scene '+(i+1);
+    a.addEventListener('click',function(e){e.preventDefault();go(i)}); dots.appendChild(a);
+  });
+  var dotEls=[].slice.call(dots.children), ticking=false;
+  function cur(){var y=window.scrollY+window.innerHeight*.4,k=0;scenes.forEach(function(s,i){if(s.offsetTop<=y)k=i});return k}
+  function go(i){i=Math.max(0,Math.min(scenes.length-1,i));scenes[i].scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})}
+  function update(){
+    ticking=false;
+    var max=document.documentElement.scrollHeight-window.innerHeight;
+    var p=max>0?Math.min(1,Math.max(0,window.scrollY/max)):0;
+    bar.style.transform='scaleX('+p+')';
+    var k=cur(); dotEls.forEach(function(a,i){a.classList.toggle('on',i===k)});
+  }
+  function req(){if(!ticking){ticking=true;requestAnimationFrame(update)}}
+  window.addEventListener('scroll',req,{passive:true}); window.addEventListener('resize',req); update();
+  var full=document.getElementById('full'), openB=document.getElementById('openFull'), closeB=document.getElementById('close'), last=null;
+  function openFull(){last=document.activeElement;full.hidden=false;document.body.style.overflow='hidden';full.scrollTop=0;closeB.focus()}
+  function closeFull(){full.hidden=true;document.body.style.overflow='';if(last)last.focus()}
+  openB.addEventListener('click',openFull); closeB.addEventListener('click',closeFull);
+  document.addEventListener('keydown',function(e){
+    if(!full.hidden){if(e.key==='Escape')closeFull();return}
+    var k=cur();
+    if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();go(k+1)}
+    else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(k-1)}
+    else if(e.key==='Home'){e.preventDefault();go(0)}
+    else if(e.key==='End'){e.preventDefault();go(scenes.length-1)}
+  });
+})();
+</script>
+</body>
+</html>
